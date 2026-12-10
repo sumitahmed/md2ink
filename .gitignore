@@ -1,0 +1,35 @@
+# Track public demo assets explicitly
+!assets/
+!assets/*
+
+# Private user assets (NEVER commit personal handwriting, scans, or notes)
+fonts/*.ttf
+fonts/*.otf
+fonts/raw/
+paper/*
+!paper/.gitkeep
+references/*
+!references/.gitkeep
+notes/*
+!notes/.gitkeep
+diagrams/*
+!diagrams/.gitkeep
+output/*
+!output/.gitkeep
+!fonts/.gitkeep
+
+# Calibrated local configuration & generated specs
+STYLE_SPEC.md
+paper_calibration.json
+font_overrides.json
+ligatures.json
+config.yaml
+
+# Python / OS artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,93 @@
+# Handwriting-to-Scanned-PDF Pipeline Configuration
+# Copy to config.yaml and calibrate values during agent onboarding.
+
+paths:
+  fonts_dir: fonts
+  raw_font: ""               # Leave empty to auto-detect the primary *.ttf/*.otf in fonts/
+  font_overrides: font_overrides.json
+  ligatures_json: ligatures.json
+  paper_dir: paper
+  paper_calibration: paper_calibration.json
+  references_dir: references
+  diagrams_dir: diagrams
+  output_dir: output
+
+paper:
+  mode: bordered_plain       # bordered_plain | ruled | blank
+  dpi: 250
+  rotate_180_pool: true      # Doubles sheet pool with 180-degree rotated sheets
+  clean_dust: true           # Gently inpaint small dust specks / hairs on blank sheets
+  target_paper_rgb: [224, 226, 229]
+  target_luminance_range: [222, 232]
+  blank_margins_px:          # Margins used in 'blank' mode (at calibration DPI)
+    left: 130
+    right: 130
+    top: 150
+    bottom: 130
+  ruled_line_snap:           # Used when paper.mode == "ruled"
+    enabled: true
+    baseline_offset_px: -4   # Slight organic offset relative to detected ruled line
+    snap_strength: 0.88      # 0.0 = free unruled wave, 1.0 = locked to ruled line
+
+inks:
+  mode: two_pen              # two_pen | single_pen
+  primary_pen: blue          # blue | black (used for body text, math, labels)
+  heading_pen: black         # black | blue (used in two_pen mode for headings, rules, diagrams)
+  blue_rgb_base: [14, 34, 92]
+  blue_rgb_range: [[10, 26, 74], [20, 43, 110]]
+  black_rgb_base: [27, 30, 35]
+  black_rgb_range: [[21, 24, 28], [35, 39, 46]]
+
+typography:
+  body_size: 66
+  h1_size: 74
+  h2_size: 71
+  h3_size: 68
+  caption_size: 62
+  page_tag_size: 54
+  table_size: 61
+  diagram_box_size: 50
+  diagram_edge_size: 46
+  line_pitch: 89
+  para_gap: 16
+  heading_top_gap: 56
+  heading_bot_gap: 14
+  q_top_gap: 58
+  q_bot_gap: 10
+  list_indent: 46
+  nested_indent: 42
+  ligature_prob: 0.80
+  show_page_tag: true
+  page_tag_prefix: "P-"
+
+human_physics:
+  char_y_jitter: 0.35
+  char_x_jitter: 0.25
+  char_rot_deg: 0.45
+  char_shear_line_max: 0.030
+  char_shear_delta: 0.009
+  char_stretch_max: 0.022
+  word_scale_min: 0.968
+  word_scale_max: 1.032
+  char_opacity_min: 0.83
+  char_opacity_max: 0.98
+  line_tilt_deg: 0.42
+  line_wave_amp: 4.5
+  line_left_wobble: 10.5
+  line_pitch_var: 0.072
+  right_margin_squeeze_max: 0.12
+
+scan_filter:
+  enabled: true
+  target_scan_offwhite_bgr: [234.0, 232.0, 230.0]
+  illum_blur_sigma: 140.0
+  illum_flatten_blend: 0.65
+  optical_soften_sigma: 0.35
+  sharpen_amount: 0.22
+  sharpen_sigma: 0.85
+  sensor_noise_sigma: 1.00
+
+pdf:
+  dpi: 200
+  jpeg_quality: 84
+  target_max_mb: 0.0         # Set > 0 (e.g., 2.8) to auto-compress PDF under target MB
